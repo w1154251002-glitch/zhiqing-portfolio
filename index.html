@@ -1,96 +1,228 @@
-
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>我的個人作品集</title>
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="田志青的個人作品集，分享全端開發、數位產品設計、專業技能與專案經驗。">
+  <title>田志青｜全端工程師・數位產品設計師</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    * {
-      box-sizing: border-box;
+    :root {
+      --bg: #0b1220;
+      --panel: #111c2e;
+      --panel-light: #17243a;
+      --text: #edf3ff;
+      --muted: #a5b3c9;
+      --accent: #8b9cff;
+      --accent-2: #67e8d2;
+      --line: rgba(190, 207, 235, .14);
+      --max: 1120px;
     }
-
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
     body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f5f3ff;
-      color: #333;
-      line-height: 1.8;
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 80% 0%, rgba(104, 120, 255, .16), transparent 36%),
+        radial-gradient(ellipse at 0% 35%, rgba(72, 215, 198, .08), transparent 30%), var(--bg);
+      font-family: "DM Sans", "Noto Sans TC", sans-serif; line-height: 1.8;
     }
-
-    header {
-      background: #7664b5;
-      color: white;
-      text-align: center;
-      padding: 65px 20px;
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.84); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1.15rem; }
+    .brand span { color: var(--accent-2); }
+    .nav-links { display: flex; gap: 25px; align-items: center; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: 999px; padding: 11px 20px; font-weight: 700; transition: .2s ease; }
+    .nav-cta, .btn-primary { color: #0b1220; background: linear-gradient(110deg, var(--accent-2), #aab5ff); }
+    .btn:hover, .nav-cta:hover { transform: translateY(-2px); filter: brightness(1.06); }
+    .btn-secondary { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,.03); }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.35fr .65fr; align-items: center; gap: 55px; padding-top: 75px; padding-bottom: 85px; }
+    .eyebrow { color: var(--accent-2); font-weight: 700; letter-spacing: .13em; text-transform: uppercase; font-size: .82rem; }
+    h1 { margin: 15px 0 18px; font-size: clamp(2.7rem, 6vw, 5rem); line-height: 1.15; letter-spacing: -.045em; }
+    h1 .gradient { background: linear-gradient(100deg, #f2f5ff 15%, #9eacff 58%, #69e8d4); color: transparent; background-clip: text; }
+    .hero p { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .hero-card { position: relative; min-height: 330px; border: 1px solid var(--line); border-radius: 28px; padding: 28px; background: linear-gradient(145deg, rgba(139,156,255,.18), rgba(103,232,210,.06)); box-shadow: 0 25px 80px rgba(0,0,0,.25); display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .hero-card:before { content: ""; position: absolute; width: 230px; height: 230px; border-radius: 50%; border: 1px solid rgba(180,196,255,.25); right: -60px; top: -70px; box-shadow: 0 0 0 28px rgba(180,196,255,.04), 0 0 0 58px rgba(180,196,255,.03); }
+    .avatar-mark { width: 92px; height: 92px; border-radius: 26px; display: grid; place-items: center; font-size: 2.5rem; font-weight: 800; color: #101827; background: linear-gradient(135deg, var(--accent-2), #aab5ff); }
+    .hero-card h2 { font-size: 1.55rem; margin: 28px 0 3px; }
+    .hero-card p { margin: 0; font-size: .94rem; }
+    .availability { display: inline-flex; align-items: center; gap: 9px; color: #c5f8ec; font-size: .86rem; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 14px var(--accent-2); }
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 30px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); margin: 5px 0 6px; letter-spacing: -.03em; }
+    .section-head p { margin: 0; color: var(--muted); }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 22px; }
+    .panel { background: rgba(17,28,46,.82); border: 1px solid var(--line); border-radius: 22px; padding: 28px; }
+    .panel p { color: var(--muted); margin-top: 0; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .stat { padding: 18px; border-radius: 16px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+    .stat strong { display: block; font-size: 1.8rem; color: var(--accent-2); line-height: 1.35; }
+    .stat span { color: var(--muted); font-size: .85rem; }
+    .meta { color: var(--muted); font-size: .92rem; margin-top: 20px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .skill-card h3 { margin: 0 0 15px; font-size: 1.1rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag { border: 1px solid var(--line); color: #d7e1f4; background: rgba(255,255,255,.035); padding: 6px 11px; border-radius: 9px; font-size: .86rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .project-card { padding: 0; overflow: hidden; }
+    .project-art { height: 150px; display: grid; place-items: center; font-size: 2.7rem; background: linear-gradient(135deg, rgba(139,156,255,.25), rgba(103,232,210,.12)); border-bottom: 1px solid var(--line); }
+    .project-body { padding: 22px; }
+    .project-body h3 { margin: 0 0 9px; font-size: 1.12rem; }
+    .project-body p { color: var(--muted); font-size: .92rem; min-height: 112px; margin: 0 0 16px; }
+    .project-body .tags { margin-top: 15px; }
+    .timeline { display: grid; gap: 15px; }
+    .timeline-item { display: grid; grid-template-columns: 190px 1fr; gap: 24px; }
+    .timeline-date { color: var(--accent-2); font-size: .9rem; font-weight: 700; padding-top: 4px; }
+    .timeline-content h3 { margin: 0 0 4px; font-size: 1.08rem; }
+    .timeline-content p { color: var(--muted); margin: 0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .email { display: inline-block; color: var(--accent-2); font-weight: 700; margin: 5px 0 18px; overflow-wrap: anywhere; }
+    .contact-note { color: var(--muted); }
+    footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .back-top { color: var(--accent-2); }
+    @media (max-width: 800px) {
+      .nav-links { gap: 13px; font-size: .82rem; }
+      .nav-cta { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 35px; padding-top: 65px; }
+      .hero-card { min-height: 260px; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .skill-grid, .project-grid { grid-template-columns: 1fr 1fr; }
     }
-
-    header h1 {
-      font-size: 36px;
-    }
-
-    section {
-      max-width: 800px;
-      margin: 30px auto;
-      padding: 30px;
-      background: white;
-      border-radius: 15px;
-    }
-
-    h2 {
-      color: #7664b5;
-    }
-
-    .button {
-      display: inline-block;
-      background: #7664b5;
-      color: white;
-      padding: 10px 25px;
-      border-radius: 25px;
-      text-decoration: none;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #777;
+    @media (max-width: 560px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      nav { min-height: 68px; align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; padding: 10px 0; }
+      .nav-links { width: 100%; overflow-x: auto; white-space: nowrap; padding-bottom: 2px; }
+      .hero { padding-top: 48px; padding-bottom: 55px; }
+      section { padding: 52px 0; }
+      .skill-grid, .project-grid { grid-template-columns: 1fr; }
+      .project-body p { min-height: 0; }
+      .timeline-item { grid-template-columns: 1fr; gap: 3px; }
+      .stats { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="主要導覽">
+      <a class="brand" href="#home">田田志青<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">關於我</a>
+        <a href="#skills">專業技能</a>
+        <a href="#projects">精選作品</a>
+        <a href="#experience">學經歷</a>
+        <a href="#contact">聯絡方式</a>
+      </div>
+      <a class="nav-cta" href="#contact">與我聯繫 ↗</a>
+    </nav>
+  </div>
 
-  <header>
-    <h1>歡迎來到我的個人作品集</h1>
-    <p>用心學習，持續成長，創造更多可能。</p>
-  </header>
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <div class="eyebrow">Portfolio · 2026</div>
+        <h1>嗨，我是<br><span class="gradient">田志青</span></h1>
+        <h2>全端工程師 / 數位產品設計師</h2>
+        <p>熱衷於打造直覺、流暢且具備高可讀性的數位產品，將複雜的想法轉化為優雅且實用的程式碼。我相信好的技術，應該讓生活與工作變得更簡單。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">瀏覽精選作品 ↓</a>
+          <a class="btn btn-secondary" href="#contact">與我聯繫 ↗</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="個人簡介卡片">
+        <div class="avatar-mark">志</div>
+        <div>
+          <div class="availability"><span class="dot"></span>目前開放合作與技術交流</div>
+          <h2>讓想法，成為作品。</h2>
+          <p>持續學習、樂於分享，專注打造實用且友善的數位體驗。</p>
+        </div>
+      </aside>
+    </header>
 
-  <section>
-    <h2>關於我</h2>
-    <p>大家好！我是＿＿＿＿。</p>
-    <p>這裡是我的個人作品集網站，
-    記錄我的學習歷程與成長。</p>
-  </section>
+    <section id="about">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">01 / About</div><h2>關於我</h2><p>了解我的背景、工作理念與熱情所在。</p></div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>嗨！我是一名來自台灣的軟體開發者，擁有超過 3 年的網頁開發與系統設計經驗。我享受從零到一建構產品的過程，特別專注於前端使用者體驗優化與後端 API 架構設計。</p>
+            <p>在日常開發中，我注重程式碼的可維護性與效能表現，喜歡透過開源專案與技術社群分享所學。工作之餘，我喜歡閱讀科技趨勢文章、攝影，以及探索各地的特色咖啡廳。</p>
+            <p>如果您正在尋找一位注重細節、善於跨團隊溝通的開發夥伴，歡迎透過下方聯絡方式與我聊聊！</p>
+            <div class="meta">⌖ 台灣・台北 / 遠端　　語言：中文（母語）、英文（流利閱讀與溝通）</div>
+          </div>
+          <div class="panel stats">
+            <div class="stat"><strong>3+</strong><span>年網頁開發經驗</span></div>
+            <div class="stat"><strong>15+</strong><span>完成專案與開源貢獻</span></div>
+            <div class="stat"><strong>2</strong><span>前端與後端開發領域</span></div>
+            <div class="stat"><strong>∞</strong><span>持續學習與探索</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>我的學習歷程</h2>
-    <p>在學習的過程中，我持續累積知識、
-    培養技能，並挑戰新的事物。</p>
-  </section>
+    <section id="skills">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">02 / Skills</div><h2>專業技能</h2><p>我熟悉並經常使用的技術堆疊與工具。</p></div>
+        <div class="skill-grid">
+          <article class="panel skill-card"><h3>⌘ 前端開發</h3><div class="tags"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript ES6+</span><span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Vue.js</span><span class="tag">Tailwind CSS</span></div></article>
+          <article class="panel skill-card"><h3>▤ 後端與資料庫</h3><div class="tags"><span class="tag">Node.js</span><span class="tag">Python</span><span class="tag">RESTful API</span><span class="tag">PostgreSQL</span><span class="tag">MongoDB</span></div></article>
+          <article class="panel skill-card"><h3>⚙ 工具與工作流程</h3><div class="tags"><span class="tag">Git / GitHub</span><span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">Figma</span><span class="tag">Linux</span></div></article>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>我的作品</h2>
-    <p>這裡將展示我的學習成果與作品。</p>
-  </section>
+    <section id="projects">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">03 / Selected Work</div><h2>精選作品</h2><p>近期開發的個人專案與開源作品展示。</p></div>
+        <div class="project-grid">
+          <article class="panel project-card"><div class="project-art">▦</div><div class="project-body"><h3>智慧任務管理看板</h3><p>支援拖曳排序、番茄鐘計時與雲端同步的個人生產力工具，幫助團隊與個人有效追蹤每日待辦事項。</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Tailwind</span></div></div></article>
+          <article class="panel project-card"><div class="project-art">☀</div><div class="project-body"><h3>台灣即時氣象資訊站</h3><p>串接政府開放資料平台 API，提供全台各縣市每小時氣溫變化趨勢圖、紫外線指數與空氣品質預警。</p><div class="tags"><span class="tag">Vue 3</span><span class="tag">Chart.js</span><span class="tag">Open Data API</span></div></div></article>
+          <article class="panel project-card"><div class="project-art">✎</div><div class="project-body"><h3>Markdown 雙欄即時筆記本</h3><p>純前端離線運作的 Markdown 編輯工具，支援程式碼語法高亮、一鍵匯出 HTML 與本地自動儲存功能。</p><div class="tags"><span class="tag">JavaScript</span><span class="tag">LocalStorage</span><span class="tag">CSS Grid</span></div></div></article>
+        </div>
+      </div>
+    </section>
 
-  <section>
-    <h2>聯絡我</h2>
-    <p>歡迎與我交流！</p>
-  </section>
+    <section id="experience">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">04 / Experience</div><h2>工作經歷與學歷</h2><p>我的職涯發展軌跡與教育背景。</p></div>
+        <div class="panel timeline">
+          <div class="timeline-item"><div class="timeline-date">2024 年 3 月 – 至今</div><div class="timeline-content"><h3>前端開發工程師 · 創新科技股份有限公司</h3><p>負責公司核心 SaaS 平台的前端架構重構與效能優化，導入元件化設計系統，使頁面載入速度提升 40%，並與產品設計師合作改善行動裝置使用體驗。</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2022 年 7 月 – 2024 年 2 月</div><div class="timeline-content"><h3>初級全端工程師 · 雲端數位工作室</h3><p>協助開發與維護企業形象網站及電子商務後台系統，使用 Node.js 建置 RESTful API，並整合第三方金流服務。</p></div></div>
+          <div class="timeline-item"><div class="timeline-date">2018 年 9 月 – 2022 年 6 月</div><div class="timeline-content"><h3>國立臺灣科技大學 · 資訊工程學系 學士</h3><p>主修演算法、資料結構、資料庫系統與軟體工程。畢業專題獲得校內資訊展佳作獎項。</p></div></div>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    © 2026 我的個人作品集
-  </footer>
+    <section id="contact">
+      <div class="container">
+        <div class="section-head"><div class="eyebrow">05 / Contact</div><h2>與我聯繫</h2><p>無論是工作機會、專案合作，或是交流技術心得，都歡迎與我聯絡！</p></div>
+        <div class="contact-grid">
+          <div class="panel"><h3>直接聯繫</h3><p class="contact-note">歡迎寄信交流合作想法，我會盡快回覆。</p><a class="email" href="mailto:zhiqing.tian@example.com">zhiqing.tian@example.com</a><br><button class="btn btn-primary" id="copy-email" type="button">複製電子郵件</button><p class="contact-note" id="copy-status" aria-live="polite"></p></div>
+          <div class="panel"><h3>社群與作品</h3><p class="contact-note">也可以透過 GitHub 查看我的程式作品與開發紀錄。</p><a class="btn btn-secondary" href="https://github.com/w1154251002-glitch/zhiqing-portfolio" target="_blank" rel="noopener noreferrer">GitHub 專案 ↗</a><p class="contact-note" style="margin-top:18px">LinkedIn 個人頁面可在建立帳號或確認網址後補上。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
 
+  <footer><div class="container footer-inner"><span>© 2026 田志青. All rights reserved.</span><a class="back-top" href="#home">回到頂部 ↑</a></div></footer>
+  <script>
+    const copyButton = document.getElementById('copy-email');
+    const copyStatus = document.getElementById('copy-status');
+    copyButton.addEventListener('click', async () => {
+      const email = 'zhiqing.tian@example.com';
+      try {
+        await navigator.clipboard.writeText(email);
+        copyStatus.textContent = '已複製電子郵件地址至剪貼簿！';
+      } catch (error) {
+        copyStatus.textContent = '複製功能無法使用，請直接選取上方電子郵件地址。';
+      }
+    });
+  </script>
 </body>
 </html>
-
